@@ -1445,8 +1445,7 @@
    "header_prefix": "DebugCore",
    "cflags": [
     "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-nullable-to-nonnull-conversion"
    ],
    "frameworks": [
     "Foundation",
@@ -1512,8 +1511,7 @@
    "modular": true,
    "module_name": "EditorAnalytics",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -2735,8 +2733,7 @@
    "module_name": "EditorModel",
    "cflags": [
     "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-nullable-to-nonnull-conversion"
    ],
    "frameworks": [
     "Foundation"
@@ -5526,8 +5523,7 @@
    "module_name": "OrigamiStyles",
    "cflags": [
     "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-nullable-to-nonnull-conversion"
    ],
    "frameworks": [
     "Foundation",
@@ -6629,8 +6625,7 @@
    "cflags": [
     "-Wno-global-constructors",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-nullable-to-nonnull-conversion"
    ],
    "frameworks": [
     "Foundation",
@@ -7845,8 +7840,7 @@
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
     "-Wno-sign-conversion",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "Foundation"
@@ -8530,8 +8524,7 @@
     "-Wno-implicit-int-float-conversion",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
-    "-Wno-sign-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-sign-conversion"
    ],
    "frameworks": [
     "CoreGraphics",
