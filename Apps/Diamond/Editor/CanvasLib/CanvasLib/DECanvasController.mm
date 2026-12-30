@@ -3537,13 +3537,14 @@ NS_INLINE void _invokeToolbarItem(id<DECanvasToolbarItem> item)
 {
   // Note: fromView ignored as we get the view from the renderer.
   DERendererInspector *rendererInfo = self.activeRenderStateInfo;
-  if (!rendererInfo) {
+  NSView *anchorView = self.activeRenderer.outputView;
+  if (!rendererInfo || !anchorView) {
     return;
   }
   CGRect rect = [rendererInfo boundingRectForLayerPatch:layer.identifier loopIndex:self.loopIndex];
 
   [self.editorInterface showPatchInfoPopoverForPatchInstance:layer
-                                                    fromView:self.activeRenderer.outputView
+                                                    fromView:anchorView
                                         showHiddenProperties:showHiddenProperties
                                                         rect:rect
                                                preferredEdge:NSRectEdgeMaxX];

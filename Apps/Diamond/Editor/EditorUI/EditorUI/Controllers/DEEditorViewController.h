@@ -78,7 +78,7 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 // Semaphore reads these properties off of this controller for now so expose as readonly publicly
 @property (nonatomic, readonly, weak) DEDocument *document;
 
-@property (nonatomic, readonly, copy) NSString *documentTitle;
+@property (nullable, nonatomic, readonly, copy) NSString *documentTitle;
 
 @property (nonatomic, readonly, strong) DEDeviceInfo *device;
 
@@ -92,11 +92,11 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 
 @property (nonatomic, readonly, assign) BOOL documentFullyLoaded;
 
-/// Manages background AI copilot requests that persist across popover open/close cycles.
-@property (nonatomic, readonly, strong) DEJavascriptPatchRequestManager *javascriptPatchRequestManager;
+/// Manages background AI copilot requests that persist across popover open/close cycles until document teardown.
+@property (nullable, nonatomic, readonly, strong) DEJavascriptPatchRequestManager *javascriptPatchRequestManager;
 
-/// Manages background shader AI requests that persist across popover open/close cycles.
-@property (nonatomic, readonly, strong) DEShaderPatchRequestManager *shaderPatchRequestManager;
+/// Manages background shader AI requests that persist across popover open/close cycles until document teardown.
+@property (nullable, nonatomic, readonly, strong) DEShaderPatchRequestManager *shaderPatchRequestManager;
 
 #pragma mark - Editor Methods
 // Methods should be added sparingly here. If a part of the app wants to talk back to the editor the API should

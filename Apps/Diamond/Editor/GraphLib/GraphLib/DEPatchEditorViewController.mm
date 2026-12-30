@@ -1139,26 +1139,26 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
   if (self.focus.selectedPort == DEIdentifierInvalid) {
     return;
   }
+  DEInsertionModel *currentModel = self.editorInterface.currentContainerInsertionModel;
+  if (!currentModel) {
+    return;
+  }
   DEInsertionModel *model = nil;
   if (self.focus.target == DEEditorFocusTargetInputPortDot) {
     DEConnectionModel *connection = [self.currentContainer findConnectionToInputPort:self.focus.selectedPort];
     if (connection) {
-      model =
-        [self.editorInterface.connectionManager removeConnections:@[ connection ]
-                                            currentInsertionModel:self.editorInterface.currentContainerInsertionModel];
+      model = [self.editorInterface.connectionManager removeConnections:@[ connection ]
+                                                  currentInsertionModel:currentModel];
     } else {
       // If there was no connection we just clear the value
-      model = [self.editorInterface.currentContainerInsertionModel
-        insertionModelWithPortValuesToRemove:@[ @(self.focus.selectedPort) ]];
+      model = [currentModel insertionModelWithPortValuesToRemove:@[ @(self.focus.selectedPort) ]];
     }
   } else if (self.focus.target == DEEditorFocusTargetOutputPortDot) {
     // Delete all connections going out from this port
     NSArray<DEConnectionModel *> *connections =
       [self.currentContainer findConnectionsFromOutputPort:self.focus.selectedPort];
     if (connections.count > 0) {
-      model =
-        [self.editorInterface.connectionManager removeConnections:connections
-                                            currentInsertionModel:self.editorInterface.currentContainerInsertionModel];
+      model = [self.editorInterface.connectionManager removeConnections:connections currentInsertionModel:currentModel];
     }
   }
   if (model) {
@@ -1652,9 +1652,10 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
     if (!optionDown) {
       // Track where this was connected, too, so that we can make putting it back to where it was a no-op.
       _existingConnectionDragTarget = oldTarget;
-      [self.editor insertInsertionModel:[self.editorInterface.connectionManager
-                                              removeConnections:@[ oldConnection ]
-                                          currentInsertionModel:self.editorInterface.currentContainerInsertionModel]];
+      if (DEInsertionModel *currentModel = self.editorInterface.currentContainerInsertionModel) {
+        [self.editor insertInsertionModel:[self.editorInterface.connectionManager removeConnections:@[ oldConnection ]
+                                                                              currentInsertionModel:currentModel]];
+      }
     }
     port = oldConnection.fromPort;
     patch = oldConnection.fromPatch;
@@ -1931,9 +1932,10 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
     // Disconnect the old connection and focus the port it was connected to
     DEConnectionModel *oldConnection = [self.currentContainer findConnectionToInputPort:port];
     if (oldConnection) {
-      [self.editor insertInsertionModel:[self.editorInterface.connectionManager
-                                              removeConnections:@[ oldConnection ]
-                                          currentInsertionModel:self.editorInterface.currentContainerInsertionModel]];
+      if (DEInsertionModel *currentModel = self.editorInterface.currentContainerInsertionModel) {
+        [self.editor insertInsertionModel:[self.editorInterface.connectionManager removeConnections:@[ oldConnection ]
+                                                                              currentInsertionModel:currentModel]];
+      }
       [self _focusGraphPort:oldConnection.fromPort isInput:NO];
       return;
     } else {

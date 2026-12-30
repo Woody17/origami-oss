@@ -284,8 +284,9 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
   [self saveToURL:self.fileURL ofType:self.fileType forSaveOperation:NSAutosaveInPlaceOperation completionHandler:nil];
 }
 
-- (BOOL)updatePreviewVideoURL:(NSURL *)previewVideoURL error:(NSError **)error
+- (BOOL)updatePreviewVideoURL:(nullable NSURL *)url error:(NSError *_Nullable *_Nullable)error
 {
+  NSURL *previewVideoURL = url;
   if (!previewVideoURL) {
     return NO;
   }
@@ -885,7 +886,7 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
   return _readBundleFileURL ?: self.fileURL;
 }
 
-- (void)zipDocumentWithCallback:(void (^)(NSURL *zipURL, NSError *zipError))callback
+- (void)zipDocumentWithCallback:(void (^_Nonnull)(NSURL *_Nullable zipURL, NSError *_Nullable zipError))callback
 {
   // Save the composition to the temporary directory, since we don't know if the current one is
   // saved at all or has the latest changes.

@@ -109,7 +109,7 @@ typedef void (^DEDocumentReadingCompletion)(DEDocument *);
 
 /// Copies a user-selected preview video into the document cache and marks the
 /// document dirty so the video is saved into the document bundle.
-- (BOOL)updatePreviewVideoURL:(NSURL *)previewVideoURL error:(NSError **)error;
+- (BOOL)updatePreviewVideoURL:(nullable NSURL *)previewVideoURL error:(NSError *_Nullable *_Nullable)error;
 
 /**
  Model for document-level color swatches (solid colors and gradients).
@@ -119,7 +119,7 @@ typedef void (^DEDocumentReadingCompletion)(DEDocument *);
 /**
  Writes the current version (including unsaved changes) to a zip file in the temporary directory
  */
-- (void)zipDocumentWithCallback:(void (^)(NSURL *zipURL, NSError *))callback;
+- (void)zipDocumentWithCallback:(void (^_Nonnull)(NSURL *_Nullable zipURL, NSError *_Nullable zipError))callback;
 
 /**
  This is to uniquely identifier a origami file, this is used for px cloud uploader so we can associate
