@@ -138,7 +138,7 @@ NS_ASSUME_NONNULL_BEGIN
   return img;
 }
 
-- (NSImage *)spellBoxImage
+- (nullable NSImage *)spellBoxImage
 {
   return [self _cachedImageForName:self._spellboxImageName];
 }

@@ -1347,8 +1347,7 @@
    "header_prefix": "DEFakeSoftKeyboard",
    "cflags": [
     "-Wno-unused-property-ivar",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
