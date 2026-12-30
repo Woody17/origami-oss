@@ -353,15 +353,17 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
 
 - (void)currentContainerDidChange:(DEPatchContainer *)currentContainer from:(DEPatchContainer *)oldValue
 {
-  if (currentContainer && oldValue && currentContainer.identifier == oldValue.identifier) {
-    if ([currentContainer isEqualExceptForEditorData:oldValue]) {
+  DEPatchContainer *container = currentContainer;
+  DEPatchContainer *previousContainer = oldValue;
+  if (container && previousContainer && container.identifier == previousContainer.identifier) {
+    if ([container isEqualExceptForEditorData:previousContainer]) {
       // If editor data of the patch has changed we don't need to reload the inspector.
       return;
     } else {
       // If the current container has changes we need to compute the diff
       // to see if the changes are only on the selected patch editor data
       // in that case we also don't need to reload the inspector.
-      DEPatchGraphDiff *currentDiff = [DEPatchGraphDiff diffChangesFromPatch:currentContainer toPatch:oldValue];
+      DEPatchGraphDiff *currentDiff = [DEPatchGraphDiff diffChangesFromPatch:container toPatch:previousContainer];
 
       if (currentDiff.insertedPatchInstances.count == 0 && currentDiff.deletedPatchInstances.count == 0 &&
           currentDiff.insertedOrChangedConnections.count == 0 && currentDiff.deletedConnections.count == 0 &&
@@ -375,7 +377,7 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
   }
 
   self.canvasStates = self.modelController.composition.canvasStates;
-  self.mustHideInspector = !currentContainer || ![self.editorInterface canInsertLayersInPatch:currentContainer];
+  self.mustHideInspector = !container || ![self.editorInterface canInsertLayersInPatch:container];
 
   // Our selected layer may have been deleted so invalidate our selection here
   [self _invalidateSelectedLayerPatchForFixedInspectorInCurrentContainer:currentContainer withFocus:self.focus];
@@ -764,12 +766,14 @@ static BOOL _portIsVisible(DEPortModel *port,
 
         const BOOL isSingleSelection = (layers.count <= 1);
 
+        DEPatchContainer *container = self.currentContainer;
+        id<DEMainLookup> mainLookup = self.mainLookup;
         for (DEPatchInstance *layerPatch in layers) {
-          DELayerLayoutContextQueryResult layoutContext;
-          layoutContext = layoutInfoForLayer(
-            layerPatch, self.currentContainer, self.modelController.portValuesManager, self.modelController.mainLookup);
-          if (layoutContext.parentHierarchy) {
-            allInLayout = allInLayout && layoutContext.layoutEnabledOnParent;
+          if (container && mainLookup) {
+            auto layoutContext = layoutInfoForLayer(layerPatch, container, self.portValuesManager, mainLookup);
+            if (layoutContext.parentHierarchy) {
+              allInLayout = allInLayout && layoutContext.layoutEnabledOnParent;
+            }
           }
 
           NSDictionary<NSString *, NSArray<DEPortModel *> *> *categorizedPorts =
@@ -1744,15 +1748,16 @@ static DEPortBindingModel *_portBinding(const folly::F14FastMap<DEIdentifier, DE
     // Z (and W if shown) are always editable
     BOOL isEditable = YES;
     if (component < 2) { // If this is X or Y
-      DELayerLayoutContextQueryResult layoutContext;
-
-      // Read the value for PositionType (if we have one) and then adjust based on that
       DEPatchInstance *layerPatch = [self patchInstanceForPort:port];
-      layoutContext = layoutInfoForLayer(
-        layerPatch, self.currentContainer, self.modelController.portValuesManager, self.modelController.mainLookup);
-
-      isEditable = [port isEditableWithLayoutSystem:layoutContext.layoutEnabledOnParent
-                               absolutelyPositioned:layoutContext.isAbsolutelyPositionedInLayoutSystem];
+      DEPatchContainer *container = self.currentContainer;
+      id<DEMainLookup> mainLookup = self.mainLookup;
+      if (layerPatch && container && mainLookup) {
+        const auto layoutContext = layoutInfoForLayer(layerPatch, container, self.portValuesManager, mainLookup);
+        isEditable = [port isEditableWithLayoutSystem:layoutContext.layoutEnabledOnParent
+                                 absolutelyPositioned:layoutContext.isAbsolutelyPositionedInLayoutSystem];
+      } else {
+        isEditable = NO;
+      }
     }
 
     if (outValueIsEditable) {
@@ -1794,7 +1799,7 @@ static DEPortBindingModel *_portBinding(const folly::F14FastMap<DEIdentifier, DE
   return [self _valueForPort:portModel bindings:nil component:component];
 }
 
-- (id<DEMainLookup>)mainLookup
+- (nullable id<DEMainLookup>)mainLookup
 {
   return self.modelController.mainLookup;
 }
