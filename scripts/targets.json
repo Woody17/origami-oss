@@ -506,8 +506,7 @@
    "modular": true,
    "module_name": "AIGenerationInstallerDefault",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -548,8 +547,7 @@
    "modular": true,
    "module_name": "AIGenerationProviderLib",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -898,9 +896,7 @@
    "modular": true,
    "module_name": "ColorSyncManager",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -1239,8 +1235,7 @@
    "modular": true,
    "module_name": "ComponentStoreManager",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -2800,8 +2795,7 @@
    "modular": true,
    "module_name": "PatchLibraryCore",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -4984,8 +4978,7 @@
    "cflags": [
     "-Wno-switch-default",
     "-Wno-switch-enum",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -5074,9 +5067,7 @@
    "modular": true,
    "module_name": "Log",
    "cflags": [
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -5497,8 +5488,7 @@
    "header_prefix": "Networking",
    "cflags": [
     "-Wno-unused-property-ivar",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -5618,8 +5608,7 @@
    "modular": true,
    "module_name": "PixelcloudPreferences",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
