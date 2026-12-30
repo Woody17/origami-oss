@@ -5565,9 +5565,7 @@
    "modular": true,
    "module_name": "DiamondPreferences",
    "cflags": [
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
