@@ -30,6 +30,7 @@
 #import <EditorLib/DEPatchLibrary.h>
 #import <EditorLib/DEResourceManager.h>
 #import <EditorRemodel/DEEditorFocus.h>
+#import <EditorTestInfra/DEPatchLibrary+TestUtils.h>
 #import <EditorTestInfra/DEPatchModel+TestUtils.h>
 #import <EditorTestInfra/DEPortBindingsState+TestUtils.h>
 #import <EditorTestInfra/DERealBuiltinTestCase.h>
@@ -205,6 +206,43 @@
   _modelObserver = nil;
 
   [super tearDown];
+}
+
+- (void)testUnloadedControllerHasNoCompositionOrInsertionModel
+{
+  auto *const controller =
+    [[DEModelController alloc] initWithEngineBridge:[DEEngineBridge newForPatchLoading]
+                                        undoManager:[DEUndoManager new]
+                                      initialDevice:nil
+                                    resourceManager:[[DEResourceManager alloc] initWithInitialDevice:nil document:nil]
+                                       patchLibrary:[DEPatchLibrary readOnlyTestPatchLibrary]];
+
+  XCTAssertNotNil(controller);
+  XCTAssertNil(controller.composition);
+  XCTAssertNil([controller insertionModelForRootWithCurrentFocus:nil]);
+  XCTAssertNil([controller insertionModelForContainer:DEIdentifierInvalid currentFocus:nil]);
+}
+
+- (void)testMissingInsertionContainerIsRejected
+{
+  DTComposition composition = DTComposition(1).child(DTScreen(2000));
+  NSError *error = nil;
+  auto *const editor = [DETestEditor editorFromTestComposition:composition test:self error:&error];
+  XCTAssertNotNil(editor);
+  XCTAssertNil(error);
+  auto *const controller = editor.modelController;
+
+  XCTAssertNil([controller insertionModelForContainer:DEIdentifierInvalid currentFocus:nil]);
+  auto *const rootInsertion = [controller insertionModelForRootWithCurrentFocus:nil];
+  XCTAssertEqualObjects(rootInsertion.patch, controller.composition.root);
+  XCTAssertNil(rootInsertion.focus);
+
+  DEPatchInstance *const patch = [controller.composition.root findPatchWithIdentifier:2000];
+  XCTAssertNotNil(patch);
+  XCTAssertFalse([controller canInsertPatch:patch inContainer:nil pasted:NO error:&error]);
+  XCTAssertEqualObjects(error.domain, DEModelControllerErrorDomain);
+  XCTAssertEqual(error.code, DEModelControllerErrorCodeNonExistentContainer);
+  XCTAssertFalse([controller canInsertPatch:patch inContainer:nil pasted:NO error:nil]);
 }
 
 - (void)testUnsupportedReplacementDoesNotMutateTheDocument

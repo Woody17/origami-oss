@@ -641,7 +641,7 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
   [_modelController loadFromSerializedRepresentation:serialized
                                         documentType:type
                                          instanceKey:_quickPerformanceLoggerInstanceKey
-                                      withCompletion:^(DEFileMetadata *fileMetadata,
+                                      withCompletion:^(DEFileMetadata *_Nullable fileMetadata,
                                                        NSArray<NSError *> *_Nullable warnings,
                                                        NSError *_Nullable error) {
                                         DECReportMustFixIfNotMainThread();
@@ -1038,7 +1038,7 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
 
 #pragma mark - System information loading
 
-- (DEComponentPublishingSystemInfoModel *)_convertDocumentSystemInfoModel
+- (nullable DEComponentPublishingSystemInfoModel *)_convertDocumentSystemInfoModel
 {
   if (_documentSystemInfoModel) {
     NSError *error = nil;
@@ -1054,7 +1054,7 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
   return nil;
 }
 
-- (NSSet<NSNumber *> *)_getDocumentSystemInfoModelComponents
+- (nullable NSSet<NSNumber *> *)_getDocumentSystemInfoModelComponents
 {
   if (_documentSystemInfoModel) {
     NSArray *systemInformationComponentsJSON =

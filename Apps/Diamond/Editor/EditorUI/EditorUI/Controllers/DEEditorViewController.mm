@@ -1810,8 +1810,9 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   else if (action == @selector(createComponent:)) {
     return [self canEditCurrentContainer];
   } else if (action == @selector(detachComponent:)) {
-    return [self.focus selectionCanDetachComponentsInCurrentContainer:self.currentContainer
-                                                   currentComposition:self.modelController.composition];
+    DEComposition *const composition = self.modelController.composition;
+    return composition &&
+      [self.focus selectionCanDetachComponentsInCurrentContainer:self.currentContainer currentComposition:composition];
   } else if (action == @selector(checkForComponentUpdates:)) {
     return (!_awaitingDocumentLoading && !_awaitingPatchLibraryLoading);
   }
@@ -2924,8 +2925,9 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   [self _reloadLogTables];
 
   // Update our observed loop values if they've changed
-  if (![_observedLoopValues isEqualToDictionary:_modelController.fullLoopValues]) {
-    _observedLoopValues = _modelController.fullLoopValues;
+  NSDictionary<NSNumber *, NSArray<DEValue *> *> *const loopValues = modelController.fullLoopValues;
+  if (_observedLoopValues != loopValues && ![_observedLoopValues isEqual:loopValues]) {
+    _observedLoopValues = loopValues;
     [_editorSurfaceDispatcher
       notifySurfaces:^(__kindof DEEditorSurfaceViewController *_Nonnull controller) {
         controller.observedLoopValues = self->_observedLoopValues;
@@ -2934,8 +2936,9 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   }
 
   // Update evaluation times
-  if (![_evaluationTimes isEqualToDictionary:_modelController.evaluationTimes]) {
-    _evaluationTimes = _modelController.evaluationTimes;
+  DIdentifierDictionary<NSNumber *> *const evaluationTimes = modelController.evaluationTimes;
+  if (_evaluationTimes != evaluationTimes && ![_evaluationTimes isEqual:evaluationTimes]) {
+    _evaluationTimes = evaluationTimes;
     [_editorSurfaceDispatcher
       notifySurfaces:^(__kindof DEEditorSurfaceViewController *_Nonnull controller) {
         controller.evaluationTimes = self->_evaluationTimes;
@@ -3012,8 +3015,8 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
 
 - (void)_setSystemInfoInSidebar:(DEModelController *)modelController
 {
-  if (_modelController.systemInfoModel != nil) {
-    [_systemInfoViewController setSystemInfo:_modelController.systemInfoModel];
+  if (DEComponentPublishingSystemInfoModel *const systemInfo = modelController.systemInfoModel) {
+    [_systemInfoViewController setSystemInfo:systemInfo];
     // refresh the sectioned view controller
     [self _updateSectionedViewControllers];
   }
@@ -4407,7 +4410,12 @@ template <typename T> static DEPatchInstance *_firstLayer(NSArray<NSNumber *> *p
 
 - (void)semaphoreWriter:(void (^)(DESemaphoreWriter *writer))callback
 {
-  DESemaphoreWriter *writer = [[DESemaphoreWriter alloc] initWithComposition:self.modelController.composition
+  DEComposition *const composition = self.modelController.composition;
+  if (!composition) {
+    callback(nil);
+    return;
+  }
+  DESemaphoreWriter *writer = [[DESemaphoreWriter alloc] initWithComposition:composition
                                                                   portValues:_portValuesManager.portValues
                                                                 engineBridge:self.engineBridge
                                                             canvasController:_canvasController
@@ -5928,9 +5936,11 @@ template <typename T> static DEPatchInstance *_firstLayer(NSArray<NSNumber *> *p
                                registerLibraryMainAndOverrideInstanceValues:libraryMain
                                                                      system:nil
                                                                      source:source];
-                             [weakSelf.modelController
-                               deleteMainComponentByReplacingInstancesWithNewComponent:main.externalComponent
-                                                                 mainComponentToDelete:oldPrototype];
+                             if (DEExternalComponent *const external = main.externalComponent) {
+                               [weakSelf.modelController
+                                 deleteMainComponentByReplacingInstancesWithNewComponent:external
+                                                                   mainComponentToDelete:oldPrototype];
+                             }
                            }
                          }
                        }
@@ -5944,8 +5954,10 @@ template <typename T> static DEPatchInstance *_firstLayer(NSArray<NSNumber *> *p
       [[DEPatchLibraryMain alloc] initWithSystemComponent:exportedModel
                                                fromSource:[[DESharedPatchLibrary sharedLibrary] userSource]];
     [self.modelController.patchLibrary registerLibraryMain:libraryMain system:nil];
-    [self.modelController deleteMainComponentByReplacingInstancesWithNewComponent:libraryMain.externalComponent
-                                                            mainComponentToDelete:oldPrototype];
+    if (DEExternalComponent *const external = libraryMain.externalComponent) {
+      [self.modelController deleteMainComponentByReplacingInstancesWithNewComponent:external
+                                                              mainComponentToDelete:oldPrototype];
+    }
   }
 }
 
@@ -6917,7 +6929,9 @@ static DEValue *_Nullable _parentSizeForInstanceInsertion(const DELibraryInstanc
 {
   DEEditorFocus *focus = self.focus;
   [self semaphoreWriter:^(DESemaphoreWriter *writer) {
-    [DESemaphoreDebug copySemaphoreToPasteboardForFocus:focus withSemaphoreWriter:writer];
+    if (writer) {
+      [DESemaphoreDebug copySemaphoreToPasteboardForFocus:focus withSemaphoreWriter:writer];
+    }
   }];
 }
 
@@ -7012,8 +7026,12 @@ NS_INLINE void DECopyIdentifier(DEIdentifier identifier)
 
 - (IBAction)rasterizeLayersInComposition:(id)sender
 {
+  DEComposition *const composition = self.modelController.composition;
+  if (!composition) {
+    return;
+  }
   DERasterizeLayerFinder *finder = [[DERasterizeLayerFinder alloc]
-    initWithComposition:self.modelController.composition
+    initWithComposition:composition
           resourceBlock:^DEResourceInfo *_Nullable(const DEIdentifier opaque) {
             return [self->_modelController.resourceManager resourceInfoForOpaque:opaque];
           }
