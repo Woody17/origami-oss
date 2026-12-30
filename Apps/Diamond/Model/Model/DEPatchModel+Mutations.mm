@@ -581,7 +581,8 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (instancetype)modelByDeletingPatchesWithIdentifiers:(NSArray<NSNumber *> *)identifiersArray
-                                outDeletedIdentifiers:(NSSet<NSNumber *> *_Nullable *)outDeletedIdentifiers
+                                outDeletedIdentifiers:
+                                  (NSSet<NSNumber *> *_Nonnull __autoreleasing *_Nullable)outDeletedIdentifiers
 {
   NSSet<NSNumber *> *deletedIdentifiers = nil;
   NSArray<DEPatchInstance *> *filteredSubpatches =
@@ -681,7 +682,9 @@ NS_ASSUME_NONNULL_BEGIN
 // set of deleted patches.
 - (NSArray<DEPatchInstance *> *)_patchesAfterDeletingPatchesWithIdentifiers:(NSArray<NSNumber *> *)identifiers
                                                                     patches:(NSArray<DEPatchInstance *> *)patches
-                                                      outDeletedIdentifiers:(NSSet<NSNumber *> **)outDeletedIdentifiers
+                                                      outDeletedIdentifiers:
+                                                        (NSSet<NSNumber *> *_Nonnull __autoreleasing *_Nullable)
+                                                          outDeletedIdentifiers
 {
   NSMutableSet<NSNumber *> *identifiersToDelete = [NSMutableSet set];
   __block BOOL deletedAdditionalPatches = NO;

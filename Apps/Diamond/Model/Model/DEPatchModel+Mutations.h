@@ -71,7 +71,8 @@ NS_ASSUME_NONNULL_BEGIN
                   brokeAnyConnections:(nullable BOOL *)brokeAnyConnections;
 - (instancetype)modelByDeletingPatchesWithIdentifiers:(NSArray<NSNumber *> *)patchIdentifiers;
 - (instancetype)modelByDeletingPatchesWithIdentifiers:(NSArray<NSNumber *> *)identifiersArray
-                                outDeletedIdentifiers:(NSSet<NSNumber *> *_Nullable *)outDeletedIdentifiers;
+                                outDeletedIdentifiers:
+                                  (NSSet<NSNumber *> *_Nonnull __autoreleasing *_Nullable)outDeletedIdentifiers;
 - (instancetype)modelWithSubpatches:(NSArray<DEPatchInstance *> *)subpatches;
 - (instancetype)modelByUpdatingLayerHierarchy:(DELayerHierarchy *)layerHierarchy;
 - (instancetype)modelByUpdatingLayerHierarchyRoot:(DELayer *)layerHierarchyRoot;
