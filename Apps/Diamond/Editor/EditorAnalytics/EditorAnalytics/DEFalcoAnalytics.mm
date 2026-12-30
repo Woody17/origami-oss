@@ -844,7 +844,7 @@ DEAnalyticsSize *DEAnalyticsSizeFromArray(NSArray<NSNumber *> *array)
 - (void)logPasteFromFigmaPreparedWithDuration:(nullable NSNumber *)duration
                                numberOfLayers:(nullable NSNumber *)layerCount
                                numberOfImages:(nullable NSNumber *)imageCount
-                                         tool:(NSString *)tool
+                                         tool:(nullable NSString *)tool
 {
 }
 

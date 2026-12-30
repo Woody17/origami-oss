@@ -2879,8 +2879,8 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
                                                                       relinkedPatches:&relinkedPatches];
   [_editor insertInsertionModel:im];
 
-  if (relinkedPatches.count) {
-    [self trackRelinkComponent:relinkedPatches.lastObject];
+  if (DEPatchInstance *relinkedPatch = relinkedPatches.lastObject) {
+    [self trackRelinkComponent:relinkedPatch];
   }
 }
 
