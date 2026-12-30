@@ -31,6 +31,8 @@ typedef NS_ENUM(NSUInteger, DEComponentDialogPurpose) {
 
 @protocol DEComponentNameDialogDelegate;
 
+NS_ASSUME_NONNULL_BEGIN
+
 /**
  Pops up a component dialog to name the component that is about to be created
  */
@@ -38,7 +40,7 @@ typedef NS_ENUM(NSUInteger, DEComponentDialogPurpose) {
 
 D_INIT_AND_NEW_UNAVAILABLE
 
-- (instancetype)initWithComponentNames:(NSArray<NSString *> *)names
+- (nullable instancetype)initWithComponentNames:(NSArray<NSString *> *)names
                                patchId:(DEIdentifier)patchId
                     patchSelectionType:(DEPatchSelectionType)patchSelectionType
                                purpose:(DEComponentDialogPurpose)purpose
@@ -55,3 +57,5 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
                    forPurpose:(DEComponentDialogPurpose)purpose;
 - (void)componentDialogDidCancel:(DEComponentNameDialogController *)dialogController;
 @end
+
+NS_ASSUME_NONNULL_END
