@@ -374,9 +374,7 @@
    },
    "header_prefix": "DesktopUIUtils",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullable-to-nonnull-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
