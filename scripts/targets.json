@@ -8804,8 +8804,7 @@
     "Apps/Diamond/Editor/OrigamiPreviewXPC/OrigamiPreviewXPC/main.m"
    ],
    "cflags": [
-    "-Wno-global-constructors",
-    "-Wno-nullable-to-nonnull-conversion"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "AVFoundation",
