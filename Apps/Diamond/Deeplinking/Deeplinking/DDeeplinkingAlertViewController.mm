@@ -96,8 +96,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)showAlertWithError:(NSError *_Nullable)error completion:(void (^_Nullable)())completion
 {
-  if (error) {
-    [[NSAlert alertWithError:error] runModal];
+  if (NSError *const alertError = error) {
+    [[NSAlert alertWithError:alertError] runModal];
   }
   DESafeCallBlock(completion);
 }

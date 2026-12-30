@@ -229,8 +229,11 @@ NS_ASSUME_NONNULL_BEGIN
       // if a file with the same name exists, append/increment number at the end
       NSString *newFileName = [[oldFileName stringByDeletingPathExtension]
         stringByAppendingString:[NSString stringWithFormat:@" %d", fileNumber++]];
-      newFileLocation = [destinationFolder
-        URLByAppendingPathComponent:[newFileName stringByAppendingPathExtension:[oldFileName pathExtension]]];
+      NSString *const pathExtension = oldFileName.pathExtension;
+      if (pathExtension.length > 0) {
+        newFileName = [newFileName stringByAppendingPathExtension:pathExtension] ?: newFileName;
+      }
+      newFileLocation = [destinationFolder URLByAppendingPathComponent:newFileName];
     } else { // failure
       if (movingError && outError) {
         *outError = movingError;
@@ -325,7 +328,9 @@ NS_ASSUME_NONNULL_BEGIN
 {
   dispatch_async(dispatch_get_main_queue(), ^{
     if (self->_progressAlert) {
-      [NSApp endSheet:[self->_progressAlert window]];
+      if (NSWindow *const window = self->_progressAlert.window) {
+        [NSApp endSheet:window];
+      }
       self->_progressAlert = nil;
       self->_progressIndicator = nil;
     }
