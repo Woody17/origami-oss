@@ -694,15 +694,19 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
 }
 
 - (__kindof DEEditorSurfaceViewController *)createSurfaceForClass:(Class)clazz
+                                                           editor:(DEEditor *)editor
+                                                         document:(DEDocument *)document
+                                                  modelController:(DEModelController *)modelController
+                                                   patchBackStack:(DEPatchBackStack *)patchBackStack
 {
   DEEditorSurfaceViewController *surface = [[clazz alloc] initWithEditorInterface:self
-                                                                           editor:self.editor
-                                                                         document:self.document
-                                                                     patchLibrary:self.modelController.patchLibrary
-                                                                     styleLibrary:self.modelController.styleLibrary
-                                                                  resourceManager:self.modelController.resourceManager
+                                                                           editor:editor
+                                                                         document:document
+                                                                     patchLibrary:modelController.patchLibrary
+                                                                     styleLibrary:modelController.styleLibrary
+                                                                  resourceManager:modelController.resourceManager
                                                                    valueFormatter:self.valueFormatter
-                                                                   patchBackStack:self.editor.patchBackStack
+                                                                   patchBackStack:patchBackStack
                                                                    shortcutRouter:self.shortcutRouter
                                                                 portValuesManager:_portValuesManager
                                                                   modelController:self.modelController
@@ -728,9 +732,21 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   [super viewDidLoad];
 
   DEEditor *editor = self.editor;
-  if (!editor) {
+  DEDocument *document = self.document;
+  DEModelController *modelController = self.modelController;
+  DEPatchBackStack *patchBackStack = editor.patchBackStack;
+  if (!editor || !document || !modelController || !patchBackStack) {
     return;
   }
+
+  auto createSurface = ^__kindof DEEditorSurfaceViewController *(Class surfaceClass)
+  {
+    return [self createSurfaceForClass:surfaceClass
+                                editor:editor
+                              document:document
+                       modelController:modelController
+                        patchBackStack:patchBackStack];
+  };
 
   // After setting everything up we can load the patch library and get ready to go
   [self _updatePatchLoadingState];
@@ -748,20 +764,20 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   // - The inspector on the right
 
   // Everything is a child controller of the floating viewer controller so that events bubble to the viewer
-  _floatingViewerController = [self createSurfaceForClass:[DEFloatingViewerController class]];
+  _floatingViewerController = createSurface([DEFloatingViewerController class]);
   _floatingViewerController.view.frame = self.view.bounds;
   _floatingViewerController.view.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
 
   // Setup our split view items
   DEPatchPickerController *picker = [self layerPickerController];
-  _patchEditorController = [self createSurfaceForClass:[DEPatchEditorViewController class]];
+  _patchEditorController = createSurface([DEPatchEditorViewController class]);
   _patchEditorController.patchPickerController = picker;
   _patchEditorController.invertedZoomDirection = DEPreferences.invertZoomDirection;
   picker.graphDelegate = _patchEditorController;
   picker.additionalSectionDelegate = _patchEditorController;
 
   // Make a vertical split for canvas
-  _canvasController = [self createSurfaceForClass:[DECanvasController class]];
+  _canvasController = createSurface([DECanvasController class]);
   _canvasController.invertedZoomDirection = DEPreferences.invertZoomDirection;
 
   DESplitViewItem *canvasSplitViewItem =
@@ -826,7 +842,7 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   _floatingViewerController.delegate = self;
 
   // Create our inspector controller(s)
-  _inspectorViewController = [self createSurfaceForClass:DEInspectorViewController.class];
+  _inspectorViewController = createSurface(DEInspectorViewController.class);
   NSViewController *inspectorRootVC = _inspectorViewController;
   NSSplitViewItem *inspectorItem = [NSSplitViewItem inspectorWithViewController:inspectorRootVC];
   inspectorItem.allowsFullHeightLayout = YES;
@@ -834,8 +850,7 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   inspectorItem.maximumThickness = 400;
 
   // Configure all our horizontal split items
-  _layerListViewController =
-    (DELayerListViewController *)[self createSurfaceForClass:[DELayerListViewController class]];
+  _layerListViewController = (DELayerListViewController *)createSurface([DELayerListViewController class]);
   _layerListViewController.nextResponder = _canvasController;
   _layerListViewController.upgradeController = _upgradeController;
 
@@ -846,7 +861,7 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
                                                                     layerSearchManager:_layerSearchManager];
   _componentListViewController.nextResponder = _layerListViewController;
 
-  _layerSearchViewController = [self createSurfaceForClass:[DELayerSearchViewController class]];
+  _layerSearchViewController = createSurface([DELayerSearchViewController class]);
 
   _systemInfoViewController = [DESystemInfoViewController new];
   if (_modelController.systemInfoModel != nil) {

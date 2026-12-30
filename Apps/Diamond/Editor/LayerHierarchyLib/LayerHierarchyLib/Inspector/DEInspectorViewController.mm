@@ -326,7 +326,7 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
 
   // Update our alignments view
   NSUInteger selectedLayers = 0;
-  if ([focus selectionTypeInCurrentContainer:self.currentContainer] == DEPatchSelectionLayerPatches) {
+  if (self.currentSelectionType == DEPatchSelectionLayerPatches) {
     selectedLayers = focus.selectedPatches.count;
   }
   _alignmentsView.numberOfSelectedLayers = selectedLayers;
@@ -353,7 +353,7 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
 
 - (void)currentContainerDidChange:(DEPatchContainer *)currentContainer from:(DEPatchContainer *)oldValue
 {
-  if (currentContainer.identifier == oldValue.identifier) {
+  if (currentContainer && oldValue && currentContainer.identifier == oldValue.identifier) {
     if ([currentContainer isEqualExceptForEditorData:oldValue]) {
       // If editor data of the patch has changed we don't need to reload the inspector.
       return;
@@ -375,7 +375,7 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
   }
 
   self.canvasStates = self.modelController.composition.canvasStates;
-  self.mustHideInspector = ![self.editorInterface canInsertLayersInPatch:currentContainer];
+  self.mustHideInspector = !currentContainer || ![self.editorInterface canInsertLayersInPatch:currentContainer];
 
   // Our selected layer may have been deleted so invalidate our selection here
   [self _invalidateSelectedLayerPatchForFixedInspectorInCurrentContainer:currentContainer withFocus:self.focus];
@@ -391,7 +391,7 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
 {
   // If the currentContainer has changed, then we may have entered or exited a component, so we can
   // just clear the selection altogether.
-  if (currentContainer.identifier != self.currentContainer.identifier) {
+  if (!currentContainer || currentContainer.identifier != self.currentContainer.identifier) {
     [self _updateLayerSelection:nil];
     return;
   }
@@ -483,14 +483,20 @@ static void *kDEFirstResponderKVOContext = (void *)@"kDEFirstResponderKVOContext
 {
 }
 
-- (DEInspectorActionHandler *)actionHandler
+- (nullable DEInspectorActionHandler *)actionHandler
 {
   if (!_actionHandler) {
-    _actionHandler = [[DEInspectorActionHandler alloc] initWithEditor:_editorInterface
+    id<DEEditorControllerInterface> editorInterface = _editorInterface;
+    DEPatchContainer *container = self.currentContainer;
+    DEInspectorSelection *selection = _selection;
+    if (!editorInterface || !container || !selection) {
+      return nil;
+    }
+    _actionHandler = [[DEInspectorActionHandler alloc] initWithEditor:editorInterface
                                                             inspector:self
                                                          styleLibrary:_styleLibrary
-                                                     currentContainer:self.currentContainer
-                                                   inspectorSelection:_selection
+                                                     currentContainer:container
+                                                   inspectorSelection:selection
                                               patchesByPortIdentifier:_patchesByPortIdentifier
                                                           canvasState:self.canvasState
                                                     selectedTextRange:self.focus.selectedTextRange
@@ -684,13 +690,11 @@ static BOOL _portIsVisible(DEPortModel *port,
     return NO;
   }
 
-
   return [port isVisibleWithLayoutSystem:layoutContext.layoutEnabledOnParent
                   onRootLayerInComponent:layoutContext.onRootLayerInComponent
                     absolutelyPositioned:layoutContext.isAbsolutelyPositionedInLayoutSystem
                                    bound:binding != nil];
 }
-
 
 + (PortGroupingKey *)groupingKeyForPort:(DEPortModel *)port usingUniqueIdentifier:(BOOL)needsUniqueId
 {
@@ -1881,7 +1885,7 @@ static DEPortBindingModel *_portBinding(const folly::F14FastMap<DEIdentifier, DE
 - (void)_insertActionHandlerInResponderChain
 {
   DEInspectorActionHandler *actionHandler = self.actionHandler;
-  if (self.nextResponder != actionHandler) {
+  if (actionHandler && self.nextResponder != actionHandler) {
     actionHandler.nextResponder = self.nextResponder;
     self.nextResponder = actionHandler;
   }

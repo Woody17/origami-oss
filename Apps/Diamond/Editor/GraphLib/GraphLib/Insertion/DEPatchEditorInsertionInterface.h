@@ -40,9 +40,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  Helper object to access some other properties used during insertion. Most of these will be used
- during the final insertion model generation.
+ during the final insertion model generation. It is nil until the surface has current editor state.
  */
-@property (nonatomic, readonly) DEPatchEditorInsertionContext *insertionContext;
+@property (nullable, nonatomic, readonly) DEPatchEditorInsertionContext *insertionContext;
 
 #pragma mark - Patch Insertion API
 /**

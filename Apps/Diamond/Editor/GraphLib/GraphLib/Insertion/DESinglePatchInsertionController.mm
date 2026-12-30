@@ -95,13 +95,17 @@
   }
 
   if (!_currentState) {
-    DEPatchEditorInsertionContext *const context = patchEditorInterface.insertionContext;
     if (!_libraryInstance.instance) {
       // Just return our before insertion model if this happens
       return [[DEPatchInsertionState alloc] initWithInsertionModel:beforeInsertionModel
                                                   isSuggestedPatch:NO
                                          autolayoutInsertedPatches:NO
                                           insertedPatchIdentifiers:@[]];
+    }
+
+    DEPatchEditorInsertionContext *const context = patchEditorInterface.insertionContext;
+    if (!context) {
+      return nil;
     }
 
     DEInsertionModel *finalInsertionModel = beforeInsertionModel;
