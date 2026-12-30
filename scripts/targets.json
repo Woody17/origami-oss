@@ -1313,8 +1313,7 @@
    "module_name": "Copilot",
    "cflags": [
     "-fobjc-arc-exceptions",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation"
@@ -2977,8 +2976,7 @@
    "modular": true,
    "module_name": "EditorRemodel",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -4941,8 +4939,7 @@
    "cflags": [
     "-fno-jump-tables",
     "-Wno-global-constructors",
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -5652,8 +5649,7 @@
    "modular": true,
    "module_name": "PreferencesCore",
    "cflags": [
-    "-Wno-block-capture-autoreleasing",
-    "-Wno-nullability-completeness"
+    "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
     "Foundation",
@@ -6818,8 +6814,7 @@
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
     "-Wno-sign-conversion",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "Foundation",
@@ -6854,8 +6849,7 @@
     "-Wno-implicit-int-float-conversion",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
-    "-Wno-sign-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-sign-conversion"
    ],
    "frameworks": [
     "Foundation"
@@ -7015,8 +7009,7 @@
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
     "-Wno-sign-conversion",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "deps": [
     "xplat_DataChannel",
@@ -8267,8 +8260,7 @@
     "-Wno-implicit-int-float-conversion",
     "-Wno-implicit-int-conversion",
     "-Wno-shorten-64-to-32",
-    "-Wno-sign-conversion",
-    "-Wno-nullability-completeness"
+    "-Wno-sign-conversion"
    ],
    "frameworks": [
     "CoreGraphics",
