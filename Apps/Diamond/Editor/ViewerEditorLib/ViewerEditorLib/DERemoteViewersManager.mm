@@ -385,8 +385,7 @@ NS_ASSUME_NONNULL_BEGIN
                         completion:(void (^_Nullable)(NSError *_Nullable error))completion
 {
   _remoteCompositionWriter =
-    [[DNRemoteCompositionWriter alloc] initWithCompositionFileWrapper:wrapper
-                                                          forFileType:compositionInfo.fileType];
+    [[DNRemoteCompositionWriter alloc] initWithCompositionFileWrapper:wrapper forFileType:compositionInfo.fileType];
 
   auto __weak weakSelf = self;
   [_remoteCompositionWriter sendCompositionOverChannel:channel

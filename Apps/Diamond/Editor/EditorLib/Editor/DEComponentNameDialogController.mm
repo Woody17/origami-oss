@@ -47,12 +47,12 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (nullable instancetype)initWithComponentNames:(NSArray<NSString *> *)names
-                               patchId:(DEIdentifier)patchId
-                    patchSelectionType:(DEPatchSelectionType)patchSelectionType
-                               purpose:(DEComponentDialogPurpose)purpose
-                          patchLibrary:(DEPatchLibrary *)patchLibrary
-                       modelController:(DEModelController *)modelController
-                              delegate:(id<DEComponentNameDialogDelegate>)delegate
+                                        patchId:(DEIdentifier)patchId
+                             patchSelectionType:(DEPatchSelectionType)patchSelectionType
+                                        purpose:(DEComponentDialogPurpose)purpose
+                                   patchLibrary:(DEPatchLibrary *)patchLibrary
+                                modelController:(DEModelController *)modelController
+                                       delegate:(id<DEComponentNameDialogDelegate>)delegate
 {
   self = [super initWithNibName:nil bundle:nil];
   if (!self) {

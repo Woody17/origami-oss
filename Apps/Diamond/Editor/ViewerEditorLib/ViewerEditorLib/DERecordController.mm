@@ -286,10 +286,13 @@ static BOOL __recordingInstanceExists;
     self.state = DERecordControllerStateReviewing;
     [_analyticsLogger trackRecordingRecordSuccededWithSource:source];
   } else {
-    NSError *recordingError = error ?: [[NSError alloc]
-      initWithDomain:@"com.facebook.diamond"
-                code:-1
-            userInfo:@{NSLocalizedFailureReasonErrorKey : @"An unknown recording error occurred. Please try again."}];
+    NSError *recordingError = error
+      ?: [[NSError alloc]
+           initWithDomain:@"com.facebook.diamond"
+                     code:-1
+                 userInfo:@{
+                   NSLocalizedFailureReasonErrorKey : @"An unknown recording error occurred. Please try again."
+                 }];
     [[NSAlert alertWithError:recordingError] runModal];
     self.state = DERecordControllerStateSettings;
     [self.delegate recordControllerDidFailRecording:self];
@@ -342,7 +345,7 @@ static BOOL __recordingInstanceExists;
       notification.informativeText = [NSString stringWithFormat:informativeText, folder];
 
       if (NSString *absoluteString = destURL.absoluteString) {
-        notification.userInfo = @{@"url" : absoluteString};
+        notification.userInfo = @ {@"url" : absoluteString};
       }
       [[NSUserNotificationCenter defaultUserNotificationCenter] deliverNotification:notification];
 
@@ -484,9 +487,9 @@ static BOOL __recordingInstanceExists;
   DERecordWindow *window = _childWindow;
   if (!window) {
     window = [[DERecordWindow alloc] initWithContentRect:NSZeroRect
-                                              styleMask:NSWindowStyleMaskBorderless
-                                                backing:NSBackingStoreBuffered
-                                                  defer:NO];
+                                               styleMask:NSWindowStyleMaskBorderless
+                                                 backing:NSBackingStoreBuffered
+                                                   defer:NO];
     _childWindow = window;
     [_parentWindow addChildWindow:window ordered:NSWindowAbove];
   }
@@ -544,9 +547,9 @@ static BOOL __recordingInstanceExists;
   }
 
   [delegate recordController:self
-       zipDocumentWithCallback:^(NSURL *_Nullable zipURL, NSError *_Nullable zipError) {
-         completion(zipError == nil ? zipURL : nil);
-       }];
+     zipDocumentWithCallback:^(NSURL *_Nullable zipURL, NSError *_Nullable zipError) {
+       completion(zipError == nil ? zipURL : nil);
+     }];
 }
 
 - (void)recordingUploadDidSucceedWithResult:(DEPixelcloudUploadResult *)result

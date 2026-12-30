@@ -268,7 +268,6 @@ typedef NS_ENUM(NSInteger, DEEditorLastActiveEditor) {
   DEEditorLastActiveEditorPatchGraph,
 };
 
-
 static NSString *const kDERestartTouchBarIdentifier = @"com.facebook.origami.restart";
 static NSString *const kDEInsertLayerTouchBarIdentifier = @"com.facebook.origami.insertlayer";
 static NSString *const kDEPrimaryViewControllerSplitIdentifier = @"primaryViewControllerSplitIdentifier";
@@ -471,7 +470,6 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   // gets applied
   BOOL _allowMutationsWhileUnlinking;
 
-
   id<DELoginNotification> _certificateNotification;
 }
 
@@ -556,7 +554,6 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
         [DESKSLShaderPatchEditor compileAndApplySource:source toPatchIdentifier:patchIdentifier editor:editor];
       };
   }
-
 
   _engineBridge = document.engineBridge;
 
@@ -669,7 +666,6 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   _interactionsTableController.modelController = self.modelController;
   _interactionsTableController.delegate = self;
   [hudSurfaces addObject:_interactionsTableController];
-
 
   _assetManagerHUDController = [[DEAssetManagerHUDController alloc] initWithModelController:self.modelController
                                                                                    document:self.document
@@ -6314,7 +6310,6 @@ template <typename T> static DEPatchInstance *_firstLayer(NSArray<NSNumber *> *p
     return;
   }
 
-
   // If we got this far, then we want to auto-connect to the device.
 
   if (!_floatingViewerController.viewerController) {
@@ -6430,7 +6425,6 @@ template <typename T> static DEPatchInstance *_firstLayer(NSArray<NSNumber *> *p
                            if (!strongSelf2) {
                              return;
                            }
-
                          }];
      }];
 }
@@ -7156,7 +7150,6 @@ NS_INLINE void DECopyIdentifier(DEIdentifier identifier)
   [_editor insertInsertionModel:[self.currentContainerInsertionModel insertionModelWithPatch:restored]];
 }
 
-
 #pragma mark - DELoginObserver
 
 - (void)loginProviderDidChangeLoginState:(id<DELoginProvider>)provider
@@ -7733,7 +7726,6 @@ NS_INLINE void DECopyIdentifier(DEIdentifier identifier)
 - (void)saveToDeviceShareDestinationProvider:(DESaveToDeviceShareDestinationProvider *)provider
                         didSaveToDestination:(DEShareDestination *)destination
 {
-
   [self shareToDevice:destination];
 }
 

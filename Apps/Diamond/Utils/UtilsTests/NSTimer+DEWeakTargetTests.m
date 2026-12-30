@@ -43,10 +43,10 @@ NS_ASSUME_NONNULL_BEGIN
   @autoreleasepool {
     DEWeakTargetTestObject *target = [DEWeakTargetTestObject new];
     timer = [NSTimer timerWithTimeInterval:1
-                               weakTarget:target
-                                 selector:@selector(timerDidFire:)
-                                 userInfo:nil
-                                  repeats:YES];
+                                weakTarget:target
+                                  selector:@selector(timerDidFire:)
+                                  userInfo:nil
+                                   repeats:YES];
   }
 
   XCTAssertTrue(timer.valid);
@@ -58,10 +58,10 @@ NS_ASSUME_NONNULL_BEGIN
 {
   DEWeakTargetTestObject *target = [DEWeakTargetTestObject new];
   NSTimer *timer = [NSTimer timerWithTimeInterval:1
-                                        weakTarget:target
-                                          selector:@selector(timerDidFire:)
-                                          userInfo:nil
-                                           repeats:YES];
+                                       weakTarget:target
+                                         selector:@selector(timerDidFire:)
+                                         userInfo:nil
+                                          repeats:YES];
 
   [timer fire];
   XCTAssertEqual(target.fireCount, 1u);

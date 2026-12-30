@@ -30,10 +30,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @implementation DEFakeKeyboardView
 
-static DEView *_emojiBarView(DESoftKeyboardProps *props,
-                                       NSImage *emojiBarImage,
-                                       NSImage *_Nullable coverImage,
-                                       const CGFloat yPos)
+static DEView *
+_emojiBarView(DESoftKeyboardProps *props, NSImage *emojiBarImage, NSImage *_Nullable coverImage, const CGFloat yPos)
 {
   DEView *emojiBarContainer =
     [[DEView alloc] initWithFrame:NSMakeRect(0, yPos, emojiBarImage.size.width, emojiBarImage.size.height)];

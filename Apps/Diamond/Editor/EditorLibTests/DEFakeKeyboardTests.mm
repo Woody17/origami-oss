@@ -30,16 +30,16 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)testMissingKeyboardImagesDoNotCreateAView
 {
   DESoftKeyboardProps *props = [[DESoftKeyboardProps alloc] initWithKey:@"missing-keyboard-test"
-                                                                  type:@"qwerty"
-                                                               subtype:@"default"
-                                                           orientation:@"portrait"
-                                                                 theme:@"light"
-                                                   spellcheckBoxHeight:0
-                                                            deviceType:DESoftKeyboardDeviceTypeIPhone];
+                                                                   type:@"qwerty"
+                                                                subtype:@"default"
+                                                            orientation:@"portrait"
+                                                                  theme:@"light"
+                                                    spellcheckBoxHeight:0
+                                                             deviceType:DESoftKeyboardDeviceTypeIPhone];
   DEDeviceInfo *device = [[DEDeviceInfo alloc] initWithSerializedRepresentation:@{}];
   DEFakeKeyboardView *keyboard = [[DEFakeKeyboardView alloc] initWithKeyboardProps:props
-                                                                       deviceInfo:device
-                                                                spellcheckEnabled:YES];
+                                                                        deviceInfo:device
+                                                                 spellcheckEnabled:YES];
 
   XCTAssertNil(keyboard);
 }

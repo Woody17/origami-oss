@@ -3252,32 +3252,30 @@ static DEComponentAndValues *_DECanonicalRepresentation(DEComponentAndValues *co
   }
 
   auto __weak weakSelf = self;
-  [_resourceManager resolveProspectiveResources:@[ resource ]
-                                     completion:^(NSArray<DEResourceInfo *> *_Nonnull processedResources,
-                                                  NSDictionary<NSNumber *, DEValue *> *_Nonnull valuesByOpaque,
-                                                  NSArray<DEProspectiveResource *> *_Nonnull failures) {
-                                       auto strongSelf = weakSelf;
-                                       if (!strongSelf || processedResources.count == 0) {
-                                         completion(DEOpaqueInvalid, nil);
-                                         return;
-                                       }
-                                       [strongSelf->_resourceManager
-                                         uploadResourcesToEngine:processedResources
-                                                      completion:^(
-                                                        NSArray<DEResourceInfo *> *_Nullable completedResources) {
-                                                        dispatch_async(dispatch_get_main_queue(), ^{
-                                                          DEResourceInfo *const info = completedResources.firstObject
-                                                            ?: [strongSelf->_resourceManager
-                                                                 resourceInfoForOpaque:resource.opaque];
-                                                          if (!info) {
-                                                            completion(DEOpaqueInvalid, nil);
-                                                            return;
-                                                          }
-                                                          completion(resource.opaque,
-                                                                     info.name.stringByDeletingPathExtension ?: @"");
-                                                        });
-                                                      }];
-                                     }];
+  [_resourceManager
+    resolveProspectiveResources:@[ resource ]
+                     completion:^(NSArray<DEResourceInfo *> *_Nonnull processedResources,
+                                  NSDictionary<NSNumber *, DEValue *> *_Nonnull valuesByOpaque,
+                                  NSArray<DEProspectiveResource *> *_Nonnull failures) {
+                       auto strongSelf = weakSelf;
+                       if (!strongSelf || processedResources.count == 0) {
+                         completion(DEOpaqueInvalid, nil);
+                         return;
+                       }
+                       [strongSelf->_resourceManager
+                         uploadResourcesToEngine:processedResources
+                                      completion:^(NSArray<DEResourceInfo *> *_Nullable completedResources) {
+                                        dispatch_async(dispatch_get_main_queue(), ^{
+                                          DEResourceInfo *const info = completedResources.firstObject
+                                            ?: [strongSelf->_resourceManager resourceInfoForOpaque:resource.opaque];
+                                          if (!info) {
+                                            completion(DEOpaqueInvalid, nil);
+                                            return;
+                                          }
+                                          completion(resource.opaque, info.name.stringByDeletingPathExtension ?: @"");
+                                        });
+                                      }];
+                     }];
 }
 
 - (void)replaceResourceWithId:(DEIdentifier)resourceID

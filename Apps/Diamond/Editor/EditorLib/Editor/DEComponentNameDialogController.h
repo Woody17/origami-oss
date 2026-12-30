@@ -41,12 +41,12 @@ NS_ASSUME_NONNULL_BEGIN
 D_INIT_AND_NEW_UNAVAILABLE
 
 - (nullable instancetype)initWithComponentNames:(NSArray<NSString *> *)names
-                               patchId:(DEIdentifier)patchId
-                    patchSelectionType:(DEPatchSelectionType)patchSelectionType
-                               purpose:(DEComponentDialogPurpose)purpose
-                          patchLibrary:(DEPatchLibrary *)patchLibrary
-                       modelController:(DEModelController *)modelController
-                              delegate:(id<DEComponentNameDialogDelegate>)delegate NS_DESIGNATED_INITIALIZER;
+                                        patchId:(DEIdentifier)patchId
+                             patchSelectionType:(DEPatchSelectionType)patchSelectionType
+                                        purpose:(DEComponentDialogPurpose)purpose
+                                   patchLibrary:(DEPatchLibrary *)patchLibrary
+                                modelController:(DEModelController *)modelController
+                                       delegate:(id<DEComponentNameDialogDelegate>)delegate NS_DESIGNATED_INITIALIZER;
 D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 @end
 
