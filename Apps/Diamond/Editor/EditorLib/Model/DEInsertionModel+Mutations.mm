@@ -652,7 +652,9 @@ static NSString *_Nullable DEJavaScriptSourceForPatch(DEPatchInstance *patchInst
         DEPatchInstance *newReceiver = [oldReceiver modelByChangingVariantType:typeInfo.type
                                                                        subtype:typeInfo.subtype
                                                              usingPatchLibrary:patchLibrary];
-        currentContainer = [currentContainer modelByReplacingPatch:oldReceiver withPatch:newReceiver];
+        if (newReceiver) {
+          currentContainer = [currentContainer modelByReplacingPatch:oldReceiver withPatch:newReceiver];
+        }
       }
     }
 
@@ -989,10 +991,14 @@ static NSString *_Nullable DEJavaScriptSourceForPatch(DEPatchInstance *patchInst
 
         // find the DEPatchInstance for the broadcaster using the identifier
         if (DEPatchInstance *wirelessBroadcaster = [self.patch findPatchWithIdentifier:broadcasterIdentifier]) {
-          libraryInstance.instance =
+          DEPatchInstance *receiver =
             [libraryInstance.instance modelByChangingVariantType:wirelessBroadcaster.typeVariant
                                                          subtype:wirelessBroadcaster.subtypeVariant
                                                usingPatchLibrary:patchLibrary];
+          if (!receiver) {
+            return self;
+          }
+          libraryInstance.instance = receiver;
 
           // Connect wireless receivers to the most recently added wireless broadcaster and set type to be consistent.
           DEPortModel *broadcasterPort = [DEWirelessBroadcastState broadcasterPort:wirelessBroadcaster];
