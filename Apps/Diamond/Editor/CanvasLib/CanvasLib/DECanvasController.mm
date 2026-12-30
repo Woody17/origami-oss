@@ -460,7 +460,7 @@ inline bool operator==(const CGRect &a, const CGRect &b)
   [self.view.window makeFirstResponder:self.view];
 }
 
-- (BOOL)canvasIsEnabledForCurrentContainer:(DEPatchContainer *)currentContainer
+- (BOOL)canvasIsEnabledForCurrentContainer:(nullable DEPatchContainer *)currentContainer
 {
   // If patch is either the root or a main component, then canvas is enabled for this patch.
   return (self.modelController.editor.currentContainer != nil);

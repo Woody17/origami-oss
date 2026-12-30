@@ -477,7 +477,7 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
 @synthesize connectionManager = _connectionManager;
 @synthesize wirelessBroadcastState = _wirelessBroadcastState;
 
-- (instancetype)initWithDocument:(DEDocument *)document
+- (nullable instancetype)initWithDocument:(DEDocument *)document
 {
   self = [super initWithNibName:nil bundle:nil];
   if (!self) {
@@ -1113,7 +1113,7 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
                                                     userInfo:nil];
 }
 
-- (NSResponder *)firstResponderWillChange:(NSResponder *)responder
+- (nullable NSResponder *)firstResponderWillChange:(nullable NSResponder *)responder
 {
   if (!responder) {
     // Either return our last responder or canvas. If no canvas controller we just default to patch editor

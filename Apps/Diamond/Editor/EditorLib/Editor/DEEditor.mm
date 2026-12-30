@@ -870,7 +870,7 @@ struct DEEditorGroupedObserverCallbackInfo {
 
 - (void)setSmartLayout:(BOOL)enabled
              onGroupLayer:(DEPatchInstance *)groupLayer
-        portValuesManager:(DEPortValuesManager *__strong *)portValuesManager
+        portValuesManager:(DEPortValuesManager *_Nonnull __strong *_Nonnull)portValuesManager
   propertyValuesInterface:(id<DECanvasPropertyValuesInterface>)propertyValuesInterface
             bindingsState:(DEPortBindingsState *)bindingsState
 {

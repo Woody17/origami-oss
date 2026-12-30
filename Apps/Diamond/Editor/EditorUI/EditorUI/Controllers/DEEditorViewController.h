@@ -34,6 +34,8 @@ typedef NS_ENUM(NSUInteger, DEUpgradeEntrypoint);
 
 static const CGFloat kDESearchViewHeight = 40;
 
+NS_ASSUME_NONNULL_BEGIN
+
 // This is the topmost view controller of the editor. It handles setting up child view controllers
 // and coordinates between various parts of the app. Specific functionality should be split into separate controllers
 // that are instantiated by the editor controller rather than the editor controller becoming too heavy
@@ -49,7 +51,7 @@ static const CGFloat kDESearchViewHeight = 40;
 D_INIT_AND_NEW_UNAVAILABLE
 
 // Must be able to be initialized on any thread
-- (instancetype)initWithDocument:(DEDocument *)document NS_DESIGNATED_INITIALIZER;
+- (nullable instancetype)initWithDocument:(DEDocument *)document NS_DESIGNATED_INITIALIZER;
 D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 
 // Called when the document is loaded.
@@ -63,7 +65,7 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 - (void)resignMainEditor;
 
 // Called when the first responder will change. This method allows us to optionally specify a different first responder if we want
-- (NSResponder *)firstResponderWillChange:(NSResponder *)responder;
+- (nullable NSResponder *)firstResponderWillChange:(nullable NSResponder *)responder;
 
 // This is to allow the Cmd+. shortcut to stop recording
 - (void)stopRecording;
@@ -76,7 +78,7 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 - (void)externalComponentsAvailable:(NSUInteger)newVersionsAvailable;
 
 // Semaphore reads these properties off of this controller for now so expose as readonly publicly
-@property (nonatomic, readonly, weak) DEDocument *document;
+@property (nullable, nonatomic, readonly, weak) DEDocument *document;
 
 @property (nullable, nonatomic, readonly, copy) NSString *documentTitle;
 
@@ -108,3 +110,5 @@ D_INIT_WITH_CODER_AND_NIB_NAME_UNAVAILABLE
 - (void)pluginInsertSemaphoreFromString:(NSString *)semaphoreString;
 
 @end
+
+NS_ASSUME_NONNULL_END
