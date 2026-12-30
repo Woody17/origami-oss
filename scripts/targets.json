@@ -10567,6 +10567,7 @@
     "Apps/Diamond/Utils/UtilsTests/NSString+DAdditionsTests.mm",
     "Apps/Diamond/Utils/UtilsTests/NSString+DSearchTests.mm",
     "Apps/Diamond/Utils/UtilsTests/NSString+DUniqueStringTests.mm",
+    "Apps/Diamond/Utils/UtilsTests/NSTimer+DEWeakTargetTests.m",
     "Apps/Diamond/Utils/UtilsTests/NSURL+DEStringTests.mm"
    ],
    "cflags": [
