@@ -113,7 +113,7 @@ NS_ASSUME_NONNULL_BEGIN
   }];
 }
 
-- (DEDeviceInfo *)defaultDevice
+- (nullable DEDeviceInfo *)defaultDevice
 {
   DEDeviceInfo *found = [self deviceWithKey:DEDefaultDeviceKey];
   if (found) {

@@ -117,7 +117,6 @@
    },
    "header_prefix": "DEDevice",
    "cflags": [
-    "-Wno-nullable-to-nonnull-conversion",
     "-Wno-block-capture-autoreleasing"
    ],
    "frameworks": [
@@ -10037,6 +10036,7 @@
     "Apps/Diamond/Editor/EditorLibTests/DECopyPasteBindingPatchTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEDebugStoreTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEDevicePickerControllerTests.mm",
+    "Apps/Diamond/Editor/EditorLibTests/DEDeviceTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEDocumentControllerDocumentRegistryTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEDocumentRegistryTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEEditorConnectionManagerTests.mm",
