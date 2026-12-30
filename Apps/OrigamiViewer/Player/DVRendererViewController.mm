@@ -398,8 +398,8 @@ DeviceOrientation DVDeviceOrientation(UIDeviceOrientation orientation, DeviceOri
   rendererBridge->addChannel(_localEngineChannel);
 
   DRRendererEngineBridge *const bridge = [[DRRendererEngineBridge alloc] initWithChannel:_localRendererClientChannel
-                                                                            engineQueue:_engineBridge.engineQueue
-                                                                    engineCallbackQueue:engineCallbackQueue];
+                                                                             engineQueue:_engineBridge.engineQueue
+                                                                     engineCallbackQueue:engineCallbackQueue];
   _rendererEngineBridge = bridge;
 
   auto __weak weakSelf = self;

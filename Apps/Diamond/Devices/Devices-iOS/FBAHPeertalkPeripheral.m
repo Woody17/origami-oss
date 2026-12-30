@@ -115,7 +115,7 @@ NS_ASSUME_NONNULL_BEGIN
   }
 
   FBAHPeertalkChannel *const connectedChannel = [[FBAHPeertalkChannel alloc] initWithPeertalkChannel:otherChannel
-                                                                                           device:nil];
+                                                                                              device:nil];
   _connectedChannel = connectedChannel;
   [self.delegate peripheral:self didConnect:connectedChannel];
 }

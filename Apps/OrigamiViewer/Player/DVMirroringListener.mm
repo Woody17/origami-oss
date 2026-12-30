@@ -130,8 +130,8 @@ using namespace diamond;
                                           {.qos = diamond::dispatch::IQueue::QoS::UserInteraction, .marked = true});
   _remoteChannel = std::make_shared<RemoteRendererClientChannel>(channel, callbackQueue);
   DRRendererEngineBridge *const bridge = [[DRRendererEngineBridge alloc] initWithChannel:_remoteChannel
-                                                                            engineQueue:std::move(engineQueue)
-                                                                    engineCallbackQueue:std::move(callbackQueue)];
+                                                                             engineQueue:std::move(engineQueue)
+                                                                     engineCallbackQueue:std::move(callbackQueue)];
   _remoteBridge = bridge;
   [self _setPlayer:[[DVRendererViewController alloc] initWithRemoteEngineBridge:bridge]];
 }

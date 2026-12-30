@@ -24,8 +24,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface DERendererInspector (Utils)
 
 + (nonnull instancetype)newWithInspector:(nonnull DRRenderStateInspector *)inspector
-          rootRendererIdentifier:(DEIdentifier)rootRendererIdentifier
-                    canvasStates:(NSArray<DECanvasStateModel *> *)canvasStates;
+                  rootRendererIdentifier:(DEIdentifier)rootRendererIdentifier
+                            canvasStates:(NSArray<DECanvasStateModel *> *)canvasStates;
 
 #pragma mark - Search
 

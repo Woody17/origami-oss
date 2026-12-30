@@ -85,8 +85,7 @@ static diamond::media::ImageMetadata _imageMetadataFromCVImageBufferRef(
       static_cast<int>(CVPixelBufferGetHeightOfPlane(imageBufferRef, 0));
   imageMetadata.rotation = rotation;
   imageMetadata.flipVertically = needsMirroring;
-  imageMetadata.fieldOfViewRadians =
-      diamond::media::kDefaultFieldOfViewRadians;
+  imageMetadata.fieldOfViewRadians = diamond::media::kDefaultFieldOfViewRadians;
   return imageMetadata;
 }
 
@@ -114,8 +113,8 @@ DRPixelBuffer::DRPixelBuffer(
       needsMirroring_(needsMirroring) {}
 #endif
 
-std::shared_ptr<diamond::media::IPixelBuffer>
-DRPixelBuffer::pixelBuffer() const {
+std::shared_ptr<diamond::media::IPixelBuffer> DRPixelBuffer::pixelBuffer()
+    const {
   return buffer_;
 }
 

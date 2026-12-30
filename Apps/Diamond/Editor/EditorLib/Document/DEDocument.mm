@@ -286,10 +286,10 @@ static std::atomic<int32_t> globalInstanceKeyCounter(1);
   }
 
   [self saveToURL:fileURL
-                  ofType:fileType
-        forSaveOperation:NSAutosaveInPlaceOperation
-       completionHandler:^(__unused NSError *_Nullable error) {
-       }];
+               ofType:fileType
+     forSaveOperation:NSAutosaveInPlaceOperation
+    completionHandler:^(__unused NSError *_Nullable error) {
+    }];
 }
 
 - (BOOL)updatePreviewVideoURL:(nullable NSURL *)url error:(NSError *_Nullable *_Nullable)error

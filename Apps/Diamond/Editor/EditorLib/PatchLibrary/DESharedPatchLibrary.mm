@@ -115,7 +115,6 @@
                                    baseURL:self.desktopPatchDirectory
                                 sourceType:DEPatchLibrarySourceTypeCore];
 
-
     DEPatchLibrarySource *localSource = [DEPatchLibrarySource sourceWithName:DEPatchLibraryLocalComponentSourceName
                                                                      baseURL:nil
                                                                   sourceType:DEPatchLibrarySourceTypeLocal];
