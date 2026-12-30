@@ -43,7 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)testColorsIncludeOverlaysWithoutBaseImages
 {
   DEDeviceInfo *device = [[DEDeviceInfo alloc] initWithSerializedRepresentation:@{
-    @"deviceOverlayImages" : @{ @"White" : @"Overlay.png" },
+    @"deviceOverlayImages" : @ {@"White" : @"Overlay.png"},
   }];
 
   XCTAssertEqualObjects(device.colors, (@[ @"White" ]));

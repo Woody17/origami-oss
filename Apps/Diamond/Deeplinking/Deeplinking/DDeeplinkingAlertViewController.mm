@@ -28,7 +28,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @implementation DDeeplinkingAlertViewController
 
-
 - (void)showAlertWithTitle:(NSString *)messageTitle
                    message:(NSString *)messageText
                 completion:(void (^_Nullable)())completion
@@ -83,7 +82,6 @@ NS_ASSUME_NONNULL_BEGIN
                 }];
   callback(progressIndicator, alert);
 }
-
 
 - (void)showAuthenticationErrorAlert
 {

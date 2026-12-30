@@ -79,16 +79,16 @@
   }
   dispatch_async(dispatch_get_main_queue(), ^{
     [DRPreview previewRootOfComposition:composition
-                                 values:info.values ?: @{}
-                              resources:info.resources
-                                 device:device
-                             completion:^(DRImage *_Nullable image) {
-                               if (!image) {
-                                 reply(nil);
-                               } else {
-                                 reply([image dataRepresentation]);
-                               }
-                             }];
+      values:info.values ?: @{}
+      resources:info.resources
+      device:device
+      completion:^(DRImage *_Nullable image) {
+        if (!image) {
+          reply(nil);
+        } else {
+          reply([image dataRepresentation]);
+        }
+      }];
   });
 }
 

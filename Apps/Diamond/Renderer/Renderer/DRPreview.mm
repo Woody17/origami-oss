@@ -427,7 +427,9 @@ typedef void (^DEResponseBlock_t)(diamond::engine::WireEditorResponse);
             }];
 }
 
-+ (void)previewWithURL:(NSURL *)url queue:(dispatch_queue_t)queue completion:(void (^)(DRImage *_Nullable))completionBlock
++ (void)previewWithURL:(NSURL *)url
+                 queue:(dispatch_queue_t)queue
+            completion:(void (^)(DRImage *_Nullable))completionBlock
 {
   DRPreviewImplementation *impl = [[DRPreviewImplementation alloc] init];
   dispatch_async(queue, ^{
