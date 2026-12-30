@@ -9075,8 +9075,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9121,8 +9120,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9155,8 +9153,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9210,8 +9207,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9340,8 +9336,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9538,8 +9533,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9654,8 +9648,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9765,8 +9758,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9795,8 +9787,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9880,8 +9871,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -9965,8 +9955,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10375,8 +10364,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10422,8 +10410,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10515,8 +10502,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10615,8 +10601,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10646,8 +10631,7 @@
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
     "-Wno-block-capture-autoreleasing",
-    "-Wno-global-constructors",
-    "-Wno-nullability-completeness"
+    "-Wno-global-constructors"
    ],
    "frameworks": [
     "CoreGraphics",
@@ -10674,7 +10658,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10757,7 +10740,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10800,7 +10782,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10827,7 +10808,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10855,7 +10835,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10898,7 +10877,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10937,7 +10915,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10972,7 +10949,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -10997,7 +10973,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -11028,7 +11003,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -11062,7 +11036,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -11087,7 +11060,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -11121,7 +11093,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
@@ -11151,7 +11122,6 @@
     "-Wno-unused-private-field",
     "-Wno-unused-property-ivar",
     "-DDEFAULT_TEST_WARNING_FLAGS_SENTINEL=1",
-    "-Wno-nullability-completeness",
     "-Wno-global-constructors"
    ],
    "frameworks": [],
