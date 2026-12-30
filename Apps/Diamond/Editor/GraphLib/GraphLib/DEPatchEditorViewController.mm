@@ -2429,11 +2429,15 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
 - (void)_performInsertionWithCurrentInsertionController
 {
   DEPatchInsertionState *const state = [self _insertionStateFromCurrentController];
+  id<DEPatchInsertionInterface> insertionInterface = (id<DEPatchInsertionInterface>)self.editorInterface;
+  if (!state || !insertionInterface) {
+    [self _endInsertion:YES];
+    return;
+  }
   [self
     _performInsertionWithBlock:^(DEPatchEditorViewController *patchEditor) {
       [patchEditor->_currentInsertionController insertionWillBeCommitted];
-      [patchEditor->_currentInsertionController commitInsertionWithState:state
-                                                      insertionInterface:[patchEditor _patchInsertionInterface]];
+      [patchEditor->_currentInsertionController commitInsertionWithState:state insertionInterface:insertionInterface];
       [patchEditor _endInsertionForCurrentController:NO];
     }
     portModel:nil
@@ -2671,15 +2675,18 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
   [self _updateInsertionStateFromCurrentController];
 }
 
-- (DEPatchInsertionState *const)_insertionStateFromCurrentController
+- (nullable DEPatchInsertionState *)_insertionStateFromCurrentController
 {
   return [_currentInsertionController currentInsertionState:self insertionPosition:_patchEditorView.insertionPoint];
 }
 
 - (void)_updateInsertionStateFromCurrentController
 {
-  // Apply the insertion state to our views
+  // Apply the insertion state to our views only when there is a model to preview.
   DEPatchInsertionState *const currentState = [self _insertionStateFromCurrentController];
+  if (!currentState) {
+    return;
+  }
   // If we have autolayout enabled, we actually need to insert and then insert again after layout
   // but in this case we'll delay doing additional processing (like sizing/positioning custom views)
   // until the layout pass has completed successfully
@@ -2754,11 +2761,6 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
   }
   [_currentInsertionController insertionFinished];
   _currentInsertionController = nil;
-}
-
-- (id<DEPatchInsertionInterface>)_patchInsertionInterface
-{
-  return (id<DEPatchInsertionInterface>)self.editorInterface;
 }
 
 #pragma mark - Replacement
@@ -3132,7 +3134,7 @@ static const CGFloat kDEPatchEditorViewPatchFromFrameBottomOffset = 25;
 
 #pragma mark - DEPatchEditorInsertionInterface
 
-- (DEInsertionModel *)currentContainerInsertionModel
+- (nullable DEInsertionModel *)currentContainerInsertionModel
 {
   return self.editorInterface.currentContainerInsertionModel;
 }
