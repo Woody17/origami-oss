@@ -3195,10 +3195,11 @@ static DEComponentAndValues *_DECanonicalRepresentation(DEComponentAndValues *co
   }
 }
 
-- (void)updateResource:(DEProspectiveResource *)resource
+- (void)updateResource:(nullable DEProspectiveResource *)prospectiveResource
                  ports:(NSArray<NSNumber *> *)portIdentifiers
-            completion:(void (^)(DEIdentifier, NSString *))completion
+            completion:(void (^)(DEIdentifier, NSString *_Nullable))completion
 {
+  DEProspectiveResource *const resource = prospectiveResource;
   if (!resource) {
     completion(DEOpaqueInvalid, nil);
     return;
@@ -3210,20 +3211,24 @@ static DEComponentAndValues *_DECanonicalRepresentation(DEComponentAndValues *co
                                                   NSDictionary<NSNumber *, DEValue *> *_Nonnull valuesByOpaque,
                                                   NSArray<DEProspectiveResource *> *_Nonnull failures) {
                                        auto strongSelf = weakSelf;
-                                       if (!strongSelf) {
+                                       if (!strongSelf || processedResources.count == 0) {
                                          completion(DEOpaqueInvalid, nil);
                                          return;
                                        }
                                        [strongSelf->_resourceManager
                                          uploadResourcesToEngine:processedResources
-                                                      completion:^(NSArray<DEResourceInfo *> *completedResources) {
+                                                      completion:^(
+                                                        NSArray<DEResourceInfo *> *_Nullable completedResources) {
                                                         dispatch_async(dispatch_get_main_queue(), ^{
-                                                          DEResourceInfo *info = completedResources.firstObject;
-                                                          NSString *name = @"";
-                                                          if (info.name.length > 0) {
-                                                            name = [info.name stringByDeletingPathExtension];
+                                                          DEResourceInfo *const info = completedResources.firstObject
+                                                            ?: [strongSelf->_resourceManager
+                                                                 resourceInfoForOpaque:resource.opaque];
+                                                          if (!info) {
+                                                            completion(DEOpaqueInvalid, nil);
+                                                            return;
                                                           }
-                                                          completion(resource.opaque, name);
+                                                          completion(resource.opaque,
+                                                                     info.name.stringByDeletingPathExtension ?: @"");
                                                         });
                                                       }];
                                      }];
@@ -3235,15 +3240,21 @@ static DEComponentAndValues *_DECanonicalRepresentation(DEComponentAndValues *co
               patchesToRename:(std::unordered_set<DEIdentifier>)patchesToRename
                    completion:(void (^)(BOOL, DEIdentifier))completion
 {
+  if (!self.composition) {
+    completion(NO, DEOpaqueInvalid);
+    return;
+  }
   auto __weak weakSelf = self;
 
   // Create prospective resource and upload to engine.
   DEProspectiveResource *prospectiveResource = [DEProspectiveResource resourceWithURL:resourceURL liveResource:NO];
   [self updateResource:prospectiveResource
                  ports:ports
-            completion:^(DEIdentifier updatedResourceId, NSString *resourceName) {
+            completion:^(DEIdentifier updatedResourceId, NSString *_Nullable updatedResourceName) {
               auto strongSelf = weakSelf;
-              if (!strongSelf) {
+              DEComposition *const composition = strongSelf.composition;
+              NSString *const resourceName = updatedResourceName;
+              if (!composition || !resourceName) {
                 completion(NO, updatedResourceId);
                 return;
               }
@@ -3257,19 +3268,19 @@ static DEComponentAndValues *_DECanonicalRepresentation(DEComponentAndValues *co
               // Update patches in containers to reflect the new name.
               DEComposition *newComposition;
               if (!patchesToRename.empty()) {
-                newComposition = [self.composition compositionUpdatedPatchesNames:patchesToRename newName:resourceName];
+                newComposition = [composition compositionUpdatedPatchesNames:patchesToRename newName:resourceName];
               } else {
-                newComposition = self.composition;
+                newComposition = composition;
               }
-              DECompositionDiff *compositionDiff = [DECompositionDiff diffChangesFromComposition:self.composition
+              DECompositionDiff *compositionDiff = [DECompositionDiff diffChangesFromComposition:composition
                                                                                    toComposition:newComposition];
 
               // Apply new values and updates.
-              BOOL result = [self _finishAndApplyValues:portsAndValues
-                                       removePortValues:nil
-                                        uploadResources:nil
-                                sendCompositionToEngine:compositionDiff
-                                  startPriorityRenderer:nil];
+              BOOL result = [strongSelf _finishAndApplyValues:portsAndValues
+                                             removePortValues:nil
+                                              uploadResources:nil
+                                      sendCompositionToEngine:compositionDiff
+                                        startPriorityRenderer:nil];
 
               completion(result, updatedResourceId);
             }];

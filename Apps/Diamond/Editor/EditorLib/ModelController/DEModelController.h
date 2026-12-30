@@ -280,13 +280,13 @@ D_INIT_AND_NEW_UNAVAILABLE
 /**
  Update resource values on the provided ports.
 
- @param resource the prospective resource to update.
+ @param resource the prospective resource to update, or nil if it could not be created.
  @param portIdentifiers the array of port identifiers (as NSNumbers) where the value should be updated.
- @param completion returns the new resource identifier or DEOpaqueInvalid if it fails and the name of the new resource.
+ @param completion receives the new resource identifier and name, or DEOpaqueInvalid and nil on failure.
  */
-- (void)updateResource:(DEProspectiveResource *)resource
+- (void)updateResource:(nullable DEProspectiveResource *)resource
                  ports:(NSArray<NSNumber *> *)portIdentifiers
-            completion:(void (^)(DEIdentifier, NSString *))completion;
+            completion:(void (^)(DEIdentifier, NSString *_Nullable))completion;
 
 /**
  Replace a resource by another updating the values on the provided ports and updating the media patches

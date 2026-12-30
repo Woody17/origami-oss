@@ -207,6 +207,30 @@
   [super tearDown];
 }
 
+- (void)testUnsupportedReplacementDoesNotMutateTheDocument
+{
+  DTComposition composition = DTComposition(1);
+  NSError *error = nil;
+  auto *const editor = [DETestEditor editorFromTestComposition:composition test:self error:&error];
+  XCTAssertNotNil(editor);
+  XCTAssertNil(error);
+  auto *const controller = editor.modelController;
+  uint64_t const revision = controller.revision;
+  XCTestExpectation *const completion = [self expectationWithDescription:@"Unsupported replacement reports failure"];
+  NSURL *const unsupportedURL = [NSURL fileURLWithPath:@"/unused.unsupported-origami-test-resource"];
+  [controller replaceResourceWithId:1
+                withResourceFromURL:unsupportedURL
+                           forPorts:@[ @2 ]
+                    patchesToRename:{}
+                         completion:^(BOOL success, DEIdentifier identifier) {
+                           XCTAssertFalse(success);
+                           XCTAssertEqual(identifier, DEOpaqueInvalid);
+                           [completion fulfill];
+                         }];
+  [self waitForExpectations:@[ completion ] timeout:1];
+  XCTAssertEqual(controller.revision, revision);
+}
+
 - (NSURL *)_temporaryJavaScriptFileURLWithName:(NSString *)name contents:(NSString *)contents
 {
   NSURL *directoryURL = [NSURL fileURLWithPath:NSTemporaryDirectory() isDirectory:YES];
