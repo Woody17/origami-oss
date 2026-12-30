@@ -852,7 +852,7 @@ static DEValue *_resizeWithChange(DEValue *const initial,
   return [self.editorInterface canAddComponentToLibrary:layer.prototype];
 }
 
-- (NSString *)contextMenuTitleForAddComponentInstanceToLibrary:(DEPatchInstance *)layer
+- (nullable NSString *)contextMenuTitleForAddComponentInstanceToLibrary:(DEPatchInstance *)layer
 {
   return [self.editorInterface titleForAddComponentToLibrary:layer];
 }
@@ -922,12 +922,12 @@ static DEValue *_resizeWithChange(DEValue *const initial,
   DEReportMustFix(@"contextMenuShowInfoForLayer:fromView:showHiddenProperties: should be handled in subclass.");
 }
 
-- (NSString *)contextMenuTitleForUnlinkComponentInstance:(DEPatchInstance *)layer
+- (nullable NSString *)contextMenuTitleForUnlinkComponentInstance:(DEPatchInstance *)layer
 {
   return [self.editorInterface titleForUnlinkComponent:layer];
 }
 
-- (NSString *)contextMenuTitleForRelinkComponentInstance:(DEPatchInstance *)layer
+- (nullable NSString *)contextMenuTitleForRelinkComponentInstance:(DEPatchInstance *)layer
 {
   return [self.editorInterface titleForRelinkComponent:layer];
 }
@@ -1023,7 +1023,7 @@ static DEValue *_resizeWithChange(DEValue *const initial,
   return [self.editorInterface canAddComponentToLibrary:component.prototype];
 }
 
-- (NSString *)contextMenuTitleForAddComponentToLibrary:(DEComponent *)component
+- (nullable NSString *)contextMenuTitleForAddComponentToLibrary:(DEComponent *)component
 {
   return [self.editorInterface titleForAddComponentContainerToLibrary:component];
 }

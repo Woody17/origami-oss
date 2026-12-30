@@ -519,7 +519,7 @@ static NSString *const kComponentListComponents = @"components-list.components";
   return [self.editorInterface canAddComponentToLibrary:component.prototype];
 }
 
-- (NSString *)contextMenuTitleForAddComponentToLibrary:(DEComponent *)component
+- (nullable NSString *)contextMenuTitleForAddComponentToLibrary:(DEComponent *)component
 {
   return [self.editorInterface titleForAddComponentContainerToLibrary:component];
 }
