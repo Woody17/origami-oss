@@ -62,7 +62,7 @@ class DRPixelBuffer final {
   DRPixelBuffer(
       const diamond::engine::Integer frame,
       const diamond::engine::CameraType camera,
-      CVImageBufferRef imageBufferRef,
+      CVImageBufferRef _Nonnull imageBufferRef,
       CMTime presentationTime,
       std::shared_ptr<diamond::media::BufferPool> bufferPool,
       bool needsMirroring,

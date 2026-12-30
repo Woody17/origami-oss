@@ -75,7 +75,7 @@ DRPixelBuffer::DRPixelBuffer(
       needsMirroring_(needsMirroring) {}
 
 static diamond::media::ImageMetadata _imageMetadataFromCVImageBufferRef(
-    CVImageBufferRef imageBufferRef,
+    CVImageBufferRef _Nonnull imageBufferRef,
     const bool needsMirroring,
     const int rotation) {
   diamond::media::ImageMetadata imageMetadata;
@@ -93,7 +93,7 @@ static diamond::media::ImageMetadata _imageMetadataFromCVImageBufferRef(
 DRPixelBuffer::DRPixelBuffer(
     const diamond::engine::Integer frame,
     const diamond::engine::CameraType camera,
-    CVImageBufferRef imageBufferRef,
+    CVImageBufferRef _Nonnull imageBufferRef,
     CMTime presentationTime,
     std::shared_ptr<diamond::media::BufferPool> bufferPool,
     bool needsMirroring,
