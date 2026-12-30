@@ -769,8 +769,9 @@ static BOOL _portIsVisible(DEPortModel *port,
         DEPatchContainer *container = self.currentContainer;
         id<DEMainLookup> mainLookup = self.mainLookup;
         for (DEPatchInstance *layerPatch in layers) {
+          DELayerLayoutContextQueryResult layoutContext;
           if (container && mainLookup) {
-            auto layoutContext = layoutInfoForLayer(layerPatch, container, self.portValuesManager, mainLookup);
+            layoutContext = layoutInfoForLayer(layerPatch, container, self.portValuesManager, mainLookup);
             if (layoutContext.parentHierarchy) {
               allInLayout = allInLayout && layoutContext.layoutEnabledOnParent;
             }
