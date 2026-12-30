@@ -10033,6 +10033,7 @@
     "Apps/Diamond/Editor/EditorLibTests/DEEditorConnectionManagerTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEEditorLibModelContractTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEEditorLibRemainingModelContractTests.mm",
+    "Apps/Diamond/Editor/EditorLibTests/DEFakeKeyboardTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEFileTrackerThreadTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEHitTestTests.mm",
     "Apps/Diamond/Editor/EditorLibTests/DEInsertionModel+ConnectionMutationsTests.mm",
