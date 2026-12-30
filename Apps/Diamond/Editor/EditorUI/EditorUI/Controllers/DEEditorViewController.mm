@@ -947,7 +947,8 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   [self _currentContainerChanged:_editor.currentContainer from:nil diff:nil];
 
   // Restore editor state for the document. Needs to happen right after we load the root.
-  [self _loadFromEditorState:_document.editorState];
+  DEDocumentEditorState *const editorState = _document.editorState ?: [DEDocumentEditorState newWithDocument:_document];
+  [self _loadFromEditorState:editorState];
 
   // NB: This needs to run when DVFloatingViewController.viewerController is not nil
   // _loadFromEditorState should ensure that DVFloatingViewController.viewerController is not nil
@@ -956,10 +957,9 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   // Now that the split view has been restored to the correct position, register for changes
   [_canvasPatchSplitViewController addDivideObserver:self forDividerAtIndex:1];
 
+  NSArray<NSString *> *const expandedSections = editorState.expandedSectionIdentifiers;
   _layerListAndVariablesInspectorViewController.expandedSectionIdentifiers =
-    ((_document.editorState.expandedSectionIdentifiers.count != 0)
-       ? [NSSet setWithArray:_document.editorState.expandedSectionIdentifiers]
-       : nil);
+    expandedSections.count != 0 ? [NSSet setWithArray:expandedSections] : nil;
 
   // Preload style library with serialised data
   DESharedPatchLoader *patchLoader = [DESharedPatchLoader sharedLoader];
@@ -999,7 +999,9 @@ static const CGFloat kDEGeneratedPreviewImageScale = 1.0;
   _generatedPreviewImageTimer = nil;
 
   // Update editor state with current state for document so it will be persisted.
-  [self _saveToEditorState:_document.editorState];
+  if (DEDocumentEditorState *const editorState = _document.editorState) {
+    [self _saveToEditorState:editorState];
+  }
 
   [_modelController removeModelObserver:self];
   [_modelController invalidate];
